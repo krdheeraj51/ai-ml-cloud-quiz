@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "What is the vanishing gradient problem?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Gradients becoming too large during training"
+                },
+                {
+                    "id": "B",
+                    "text": "Gradients approaching zero, hindering deep network training"
+                },
+                {
+                    "id": "C",
+                    "text": "Loss function becoming undefined"
+                },
+                {
+                    "id": "D",
+                    "text": "Training data disappearing"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "The vanishing gradient problem occurs when gradients become extremely small as they are propagated backward through many layers of a neural network. Because gradient-based optimizers use these values to update model parameters, very small gradients cause earlier layers to learn extremely slowly or effectively stop learning. This problem historically affected deep networks using activation functions such as sigmoid and tanh. Techniques such as ReLU-family activations, residual connections, appropriate weight initialization, and normalization methods can help reduce the problem. Gradients becoming excessively large describes the separate exploding-gradient problem."
+        },
+        {
+            "id": "q2",
+            "category": "AI",
+            "question": "What is the key difference between AI and traditional rule-based programming?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "AI uses more memory"
+                },
+                {
+                    "id": "B",
+                    "text": "AI systems learn patterns from data rather than following explicit rules"
+                },
+                {
+                    "id": "C",
+                    "text": "AI runs faster than traditional programs"
+                },
+                {
+                    "id": "D",
+                    "text": "AI requires specialized hardware only"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Traditional rule-based software primarily relies on rules explicitly defined by developers, such as if-then conditions and deterministic business logic. Machine-learning-based AI systems instead learn statistical patterns and relationships from training data and use those learned patterns to make predictions or generate outputs for new inputs. AI is not inherently faster and does not necessarily require specialized hardware. Memory requirements also vary by application and are not the fundamental distinction between AI and traditional programming."
+        },
+        {
+            "id": "q3",
+            "category": "Security & Safety",
+            "question": "How should an application handle model output that will be rendered as HTML?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Apply context-appropriate output encoding or sanitization and validate allowed content"
+                },
+                {
+                    "id": "B",
+                    "text": "Insert the raw output into the page without checks"
+                },
+                {
+                    "id": "C",
+                    "text": "Assume model output cannot contain malicious markup"
+                },
+                {
+                    "id": "D",
+                    "text": "Disable authentication to simplify rendering"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Model output is untrusted input. Escape or sanitize it for the rendering context and avoid unsafe HTML execution; validate data separately from presentation."
+        }
+    ]
+}
