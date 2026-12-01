@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "RAG",
+            "question": "Retrieval returns duplicate passages from document revisions. Which improvement best reduces repeated context?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Increase chunk overlap"
+                },
+                {
+                    "id": "B",
+                    "text": "Deduplicate by source identity"
+                },
+                {
+                    "id": "C",
+                    "text": "Increase output tokens"
+                },
+                {
+                    "id": "D",
+                    "text": "Lower model temperature"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Deduplicating retrieved passages by source identity is the most direct way to reduce repeated context when multiple versions or revisions of the same document are indexed. The retrieval pipeline can use metadata such as document ID, revision ID, canonical source, version, or content hash to detect duplicates and retain only the most appropriate version. This saves context-window space and reduces the chance that repeated evidence disproportionately influences the generated answer. Increasing chunk overlap can actually create additional duplication, while output-token limits and temperature affect generation rather than retrieval duplication."
+        },
+        {
+            "id": "q2",
+            "category": "NLP",
+            "question": "During training, a language model repeatedly sees the correct previous token, but during generation it must rely on its own previous predictions. What problem can arise from this mismatch?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Exposure bias"
+                },
+                {
+                    "id": "B",
+                    "text": "Class imbalance"
+                },
+                {
+                    "id": "C",
+                    "text": "Gradient clipping"
+                },
+                {
+                    "id": "D",
+                    "text": "Lower learning rate"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Exposure bias describes the mismatch between training and autoregressive generation. During teacher-forced training, a language model commonly receives the correct previous tokens when predicting the next token. During generation, however, the model must condition on tokens it generated itself. If an earlier generated token is incorrect, that error becomes part of the context for subsequent predictions and can cause errors to accumulate across the sequence. Class imbalance concerns unequal class frequencies, gradient clipping constrains gradient magnitude, and learning rate controls the size of optimization updates, so those concepts do not describe this training-versus-generation mismatch."
+        },
+        {
+            "id": "q3",
+            "category": "Evaluation & Testing",
+            "question": "What is the best way to assess whether a prompt change improved a production task?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Run a representative evaluation set and compare predefined metrics before and after"
+                },
+                {
+                    "id": "B",
+                    "text": "Rely on one impressive example"
+                },
+                {
+                    "id": "C",
+                    "text": "Judge only by response length"
+                },
+                {
+                    "id": "D",
+                    "text": "Assume a newer model always performs better"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Use a stable, representative evaluation set with defined success criteria. Compare task quality and relevant safety, latency, and cost metrics, and inspect regressions as well as improvements."
+        }
+    ]
+}

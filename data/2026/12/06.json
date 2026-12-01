@@ -1,0 +1,80 @@
+{
+    "title": "Prompt Templates, Model Calibration & Long-Document Summarization Quiz",
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Prompt Engineering",
+            "question": "An application must use the same prompt pattern for many document types. What should vary at runtime?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Model weights for each document"
+                },
+                {
+                    "id": "B",
+                    "text": "Embedding dimensions per request"
+                },
+                {
+                    "id": "C",
+                    "text": "System role hierarchy per record"
+                },
+                {
+                    "id": "D",
+                    "text": "Template variables and context"
+                }
+            ],
+            "correctAnswer": "D",
+            "explanation": "Prompt templates are designed to keep the overall instruction structure consistent while allowing specific values to change at runtime. Template variables can represent values such as document content, document type, audience, language, task, or output requirements, while contextual information can be inserted for each request. Model weights and embedding dimensions normally remain fixed for a deployed configuration, and changing the system-role hierarchy for every record is unnecessary. Therefore, template variables and context provide the appropriate flexibility while keeping prompt behavior maintainable and consistent."
+        },
+        {
+            "id": "q2",
+            "category": "Evaluation & Testing",
+            "question": "Why should evaluations include edge cases and adversarial inputs?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To reveal failure modes that ordinary examples may miss"
+                },
+                {
+                    "id": "B",
+                    "text": "To ensure the model sees only easy examples"
+                },
+                {
+                    "id": "C",
+                    "text": "To make metrics look higher"
+                },
+                {
+                    "id": "D",
+                    "text": "To replace all production monitoring"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Edge and adversarial cases can uncover unsafe behavior, ambiguous-input failures, prompt injection, and brittle assumptions. They complement normal cases and ongoing production monitoring."
+        },
+        {
+            "id": "q3",
+            "category": "Generative AI",
+            "question": "A summary omits an important risk mentioned near the end of a long document. What is the best first response?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Retrain the foundation model"
+                },
+                {
+                    "id": "B",
+                    "text": "Raise the temperature"
+                },
+                {
+                    "id": "C",
+                    "text": "Ask for a longer response"
+                },
+                {
+                    "id": "D",
+                    "text": "Split the document into focused sections"
+                }
+            ],
+            "correctAnswer": "D",
+            "explanation": "For a long document, important information can receive insufficient attention or may be affected by context-window and long-context limitations. A practical first response is to divide the document into coherent, focused sections, summarize or extract important information from each section, and then combine those intermediate results into a final summary. This hierarchical summarization approach improves coverage and reduces the chance that important details near the end of the document are overlooked. Raising temperature increases randomness, requesting a longer final response does not guarantee better source coverage, and retraining a foundation model is unnecessarily expensive for a document-processing problem that can usually be addressed through better chunking and summarization design."
+        }
+    ]
+}

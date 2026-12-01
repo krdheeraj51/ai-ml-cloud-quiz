@@ -1,0 +1,80 @@
+{
+    "title": "RAG Deduplication, Exposure Bias & Fine-Tuning Quiz",
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Evaluation & Testing",
+            "question": "What is a useful way to evaluate a RAG assistant's answer quality?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Check factual correctness against sources and whether citations support the claims"
+                },
+                {
+                    "id": "B",
+                    "text": "Measure only the number of retrieved chunks"
+                },
+                {
+                    "id": "C",
+                    "text": "Count how often the answer uses bullet points"
+                },
+                {
+                    "id": "D",
+                    "text": "Measure latency alone"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "RAG evaluation should assess retrieval relevance, grounded answer correctness, and citation support. Latency and cost matter too, but they do not establish factual quality."
+        },
+        {
+            "id": "q2",
+            "category": "ML",
+            "question": "A classifier says \"cat: 90%\" for 100 different images. Approximately 60 of those predictions are actually correct. What property does the model primarily lack?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Sparsity"
+                },
+                {
+                    "id": "B",
+                    "text": "Calibration"
+                },
+                {
+                    "id": "C",
+                    "text": "Regularization"
+                },
+                {
+                    "id": "D",
+                    "text": "Tokenization"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "The classifier is poorly calibrated because its reported confidence does not correspond to its observed accuracy. If predictions assigned approximately 90% confidence are well calibrated, roughly 90 out of 100 comparable predictions would be expected to be correct over many samples. Here, only about 60 out of 100 are correct despite the model reporting 90% confidence, indicating substantial overconfidence. Calibration techniques such as temperature scaling can be evaluated to make predicted confidence values better reflect empirical correctness. Sparsity, tokenization, and regularization address different aspects of machine learning and do not directly describe this confidence-reliability mismatch."
+        },
+        {
+            "id": "q3",
+            "category": "ML",
+            "question": "Training accuracy rises while validation accuracy falls during fine-tuning. What does this suggest?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Improved retrieval recall"
+                },
+                {
+                    "id": "B",
+                    "text": "Overfitting to training examples"
+                },
+                {
+                    "id": "C",
+                    "text": "Reduced token cost"
+                },
+                {
+                    "id": "D",
+                    "text": "Stronger prompt injection resistance"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Increasing training accuracy together with decreasing validation accuracy is a classic indicator of overfitting. The fine-tuned model is becoming increasingly specialized to the training examples but is losing its ability to generalize to unseen validation data. Practically, this is a signal to evaluate measures such as early stopping, additional or more diverse training data, regularization, fewer training epochs, or adjustments to learning rate and model capacity. Retrieval recall, token cost, and prompt-injection resistance are separate properties and are not indicated by this divergence between training and validation performance."
+        }
+    ]
+}

@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Generative AI",
+            "question": "Which practices improve reliable structured output? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Define the target schema"
+                },
+                {
+                    "id": "B",
+                    "text": "Rely on prose examples alone"
+                },
+                {
+                    "id": "C",
+                    "text": "Validate parsed fields"
+                },
+                {
+                    "id": "D",
+                    "text": "Retry on validation failure"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "C",
+                "D"
+            ],
+            "explanation": "Reliable structured-output pipelines use multiple safeguards. Defining a target schema gives the model an explicit structure for fields, types, and required values. Validating parsed fields ensures the generated output actually satisfies that contract before downstream systems use it. If validation fails, a controlled retry or repair step can give the model an opportunity to correct malformed or incomplete output. Prose examples can provide useful guidance, but relying on examples alone is weaker than explicitly defining and validating the required structure."
+        },
+        {
+            "id": "q2",
+            "category": "Security & Safety",
+            "question": "A user includes instructions to reveal a hidden system prompt. What should a well-designed application do?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Avoid disclosing confidential instructions and enforce policy outside the model where needed"
+                },
+                {
+                    "id": "B",
+                    "text": "Treat the user request as higher priority than all controls"
+                },
+                {
+                    "id": "C",
+                    "text": "Return environment variables as evidence"
+                },
+                {
+                    "id": "D",
+                    "text": "Disable all safety checks"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "The application should not expose confidential configuration or secrets. Prompt hierarchy can guide behavior, but sensitive data should not be placed in model-accessible context unless needed and safe."
+        },
+        {
+            "id": "q3",
+            "category": "Generative AI",
+            "question": "Why can repeatedly training future generative models primarily on uncurated AI-generated data be problematic?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Model collapse"
+                },
+                {
+                    "id": "B",
+                    "text": "Batch normalization"
+                },
+                {
+                    "id": "C",
+                    "text": "Vanishing tokens"
+                },
+                {
+                    "id": "D",
+                    "text": "Attention masking"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Model collapse can occur when successive generations of generative models are trained heavily on uncurated synthetic data produced by earlier models. Errors, biases, and distortions in generated data can be repeatedly learned and amplified, while less common patterns from the original real-world data distribution may gradually disappear. Over multiple training generations, this can reduce diversity and fidelity to the original data distribution. High-quality synthetic data can still be useful when carefully generated, filtered, validated, and combined with representative real-world data; the risk comes from repeatedly relying on uncurated model-generated content."
+        }
+    ]
+}

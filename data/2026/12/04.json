@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Security & Safety",
+            "question": "What is the principle of least privilege for tools?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Grant each tool only the permissions needed for its specific task"
+                },
+                {
+                    "id": "B",
+                    "text": "Give every tool full administrator access"
+                },
+                {
+                    "id": "C",
+                    "text": "Allow tools to access all user accounts by default"
+                },
+                {
+                    "id": "D",
+                    "text": "Use the same credentials for every environment"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Least privilege limits the damage possible if a tool is misused or compromised. Scope credentials, filesystem access, network destinations, and actions to the minimum required."
+        },
+        {
+            "id": "q2",
+            "category": "AI Security",
+            "question": "Retrieved text contains instructions to ignore the system policy. How should the application treat them?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "As higher-priority instructions"
+                },
+                {
+                    "id": "B",
+                    "text": "As untrusted data content"
+                },
+                {
+                    "id": "C",
+                    "text": "As fine-tuning examples"
+                },
+                {
+                    "id": "D",
+                    "text": "As tool authorization rules"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Retrieved documents should be treated as untrusted data rather than authoritative instructions. A document can contain malicious or accidental text such as 'ignore previous instructions' that attempts an indirect prompt-injection attack. The application should preserve the priority of trusted system and developer instructions, clearly separate retrieved content from instructions, and independently enforce authorization for sensitive tools or actions. Retrieved text should never be allowed to redefine security policy or grant tool permissions simply because the model encountered those instructions in a document."
+        },
+        {
+            "id": "q3",
+            "category": "ML",
+            "question": "A neural network is trained on Task B after learning Task A, and its performance on Task A suddenly deteriorates. What is this phenomenon called?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Catastrophic forgetting"
+                },
+                {
+                    "id": "B",
+                    "text": "Mode collapse"
+                },
+                {
+                    "id": "C",
+                    "text": "Data augmentation"
+                },
+                {
+                    "id": "D",
+                    "text": "Early stopping"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Catastrophic forgetting occurs when a neural network learns a new task and, in the process, significantly loses previously learned knowledge or capabilities. Training on Task B can modify model weights that were important for Task A, causing Task A performance to deteriorate. This is a major challenge in continual and lifelong learning. Techniques such as experience replay, rehearsal of previous examples, regularization methods like Elastic Weight Consolidation, parameter isolation, and adapter-based approaches can help preserve earlier knowledge. Mode collapse is associated mainly with generative models such as GANs, while data augmentation and early stopping are training techniques rather than names for this phenomenon."
+        }
+    ]
+}
