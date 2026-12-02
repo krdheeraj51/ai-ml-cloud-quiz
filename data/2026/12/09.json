@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Evaluation & Testing",
+            "question": "Why is regression testing important when changing a model or prompt?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A change that improves one task can degrade other tasks or edge cases"
+                },
+                {
+                    "id": "B",
+                    "text": "Models never change behavior after prompt edits"
+                },
+                {
+                    "id": "C",
+                    "text": "Regression tests reduce the context window"
+                },
+                {
+                    "id": "D",
+                    "text": "It makes monitoring unnecessary"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Prompt and model changes can shift behavior unexpectedly. Re-run representative test cases, compare metrics, and review important failures before rollout."
+        },
+        {
+            "id": "q2",
+            "category": "AI Agents",
+            "question": "Which components belong in a basic tool-using LLM application? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Tool schema definitions"
+                },
+                {
+                    "id": "B",
+                    "text": "Authorization checks"
+                },
+                {
+                    "id": "C",
+                    "text": "Tool result handling"
+                },
+                {
+                    "id": "D",
+                    "text": "Embedding every API response"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "C"
+            ],
+            "explanation": "A tool-using LLM application needs clear tool definitions so the model understands what capabilities exist, what parameters each tool accepts, and when a tool should be called. Authorization checks are important because the application must verify that the user or agent is permitted to execute sensitive actions. Tool result handling is also required so execution results can be returned to the model for further reasoning or generation. Embedding every API response is unnecessary unless the application specifically needs semantic retrieval or long-term vector-based storage."
+        },
+        {
+            "id": "q3",
+            "category": "Reinforcement Learning",
+            "question": "What is the role of the critic in Actor-Critic reinforcement learning?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To take actions"
+                },
+                {
+                    "id": "B",
+                    "text": "To evaluate the actions taken by the actor"
+                },
+                {
+                    "id": "C",
+                    "text": "To store data"
+                },
+                {
+                    "id": "D",
+                    "text": "To visualize results"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Actor-Critic reinforcement learning separates action selection and evaluation into two components. The actor represents the policy and selects actions based on the current state. The critic evaluates the actor's behavior by estimating a value function, such as the expected return of a state or state-action pair, and provides a learning signal that helps improve the actor's policy. Therefore, the critic's primary role is to evaluate how good the actor's choices are rather than directly selecting actions, storing data, or visualizing results."
+        }
+    ]
+}

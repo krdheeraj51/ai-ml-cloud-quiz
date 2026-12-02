@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "Two ML models have almost identical test accuracy but behave very differently when deployed. Which phenomenon best explains how both models could appear equally valid during evaluation?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Quantization"
+                },
+                {
+                    "id": "B",
+                    "text": "Underspecification"
+                },
+                {
+                    "id": "C",
+                    "text": "Tokenization"
+                },
+                {
+                    "id": "D",
+                    "text": "Gradient clipping"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Underspecification occurs when the available training objective and evaluation data are not sufficient to uniquely identify a model that will behave reliably under real-world conditions. Multiple models can achieve nearly identical performance on the test set while learning different internal patterns or relying on different features. Once deployed, those differences may become visible when the models encounter distribution shifts, edge cases, or inputs that were not adequately represented during evaluation. This is why test accuracy alone may not be sufficient for model selection; robustness testing, subgroup evaluation, stress testing, and evaluation on realistic deployment scenarios can help reveal important behavioral differences."
+        },
+        {
+            "id": "q2",
+            "category": "Generative AI",
+            "question": "What does the term \"Generative AI\" primarily refer to?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "AI that only classifies data into predefined categories"
+                },
+                {
+                    "id": "B",
+                    "text": "AI that creates new content such as text, images, audio or code"
+                },
+                {
+                    "id": "C",
+                    "text": "AI that only stores and retrieves large datasets"
+                },
+                {
+                    "id": "D",
+                    "text": "AI that is limited to controlling physical robots"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Generative AI refers to AI systems designed to generate new content based on patterns learned from training data. Depending on the model, the generated content can include natural-language text, software code, images, audio, video, or other forms of data. Large Language Models are examples of generative models for language, while diffusion and other generative architectures are commonly used for image generation. Generative AI is therefore different from traditional systems whose primary purpose is classification, database retrieval, or deterministic rule execution."
+        },
+        {
+            "id": "q3",
+            "category": "Claude Code & Developer Workflow",
+            "question": "What is a good first step before asking an AI coding assistant to modify an unfamiliar repository?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Inspect the project structure, instructions, and relevant code/tests"
+                },
+                {
+                    "id": "B",
+                    "text": "Ask it to rewrite the entire repository immediately"
+                },
+                {
+                    "id": "C",
+                    "text": "Delete tests so it has fewer files to read"
+                },
+                {
+                    "id": "D",
+                    "text": "Provide production credentials in the prompt"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Understanding repository guidance, architecture, and tests helps the coding assistant make targeted changes. Keep secrets out of context and scope work to a clear objective."
+        }
+    ]
+}

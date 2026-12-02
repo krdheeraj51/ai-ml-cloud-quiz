@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "AI Evaluation",
+            "question": "Which measures belong to generation evaluation? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Vector indexing speed"
+                },
+                {
+                    "id": "B",
+                    "text": "Faithfulness to context"
+                },
+                {
+                    "id": "C",
+                    "text": "Answer relevance"
+                },
+                {
+                    "id": "D",
+                    "text": "Required-field completeness"
+                }
+            ],
+            "correctAnswers": [
+                "B",
+                "C",
+                "D"
+            ],
+            "explanation": "Generation evaluation measures the quality of the response produced by the model. Faithfulness checks whether generated claims are supported by the supplied context, while answer relevance evaluates whether the response actually addresses the user's question. Required-field completeness is important for structured generation because it checks whether all expected fields or pieces of information are present. Vector indexing speed is an infrastructure or retrieval-performance metric rather than a generation-quality metric."
+        },
+        {
+            "id": "q2",
+            "category": "Evaluation & Testing",
+            "question": "A model returns valid JSON most of the time, but occasionally adds prose around it. What is the strongest approach?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Use supported structured-output constraints where available and validate the result in code"
+                },
+                {
+                    "id": "B",
+                    "text": "Remove parsing and trust every response"
+                },
+                {
+                    "id": "C",
+                    "text": "Ask the model to be careful once and never test again"
+                },
+                {
+                    "id": "D",
+                    "text": "Extract the first curly brace without validation"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Structured-output features can enforce a schema more reliably when supported. Always validate and handle failures at the application boundary rather than relying solely on natural-language instructions."
+        },
+        {
+            "id": "q3",
+            "category": "AI Agents",
+            "question": "What primarily distinguishes an AI agent from a simple chatbot?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "An agent can only reply with predefined responses"
+                },
+                {
+                    "id": "B",
+                    "text": "An agent can plan, use tools and take actions to achieve a goal"
+                },
+                {
+                    "id": "C",
+                    "text": "An agent does not use any language model"
+                },
+                {
+                    "id": "D",
+                    "text": "An agent can only work offline"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "An AI agent goes beyond simply generating conversational responses. An agent can reason about a goal, plan or select the next step, invoke tools such as APIs, search systems, databases, or business applications, observe the results of those actions, and continue acting until the task is completed or a stopping condition is reached. A simple chatbot may primarily map user messages to generated responses without independently coordinating actions. Agents can use language models as their reasoning component and can operate with either local or network-connected tools, so they are neither inherently LLM-free nor limited to offline operation."
+        }
+    ]
+}
