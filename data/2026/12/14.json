@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Context & Reliability",
+            "question": "A long-running agent loses track of completed tasks after its context grows. What design helps most?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Persist a concise structured progress record and reload relevant state when needed"
+                },
+                {
+                    "id": "B",
+                    "text": "Keep appending all logs forever without summarization"
+                },
+                {
+                    "id": "C",
+                    "text": "Assume the model has permanent memory across independent requests"
+                },
+                {
+                    "id": "D",
+                    "text": "Remove all intermediate results"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Explicit state or progress files make long-running work more recoverable than relying on implicit conversational memory. Store decisions, completed steps, blockers, and next actions with appropriate access controls."
+        },
+        {
+            "id": "q2",
+            "category": "ML",
+            "question": "What is catastrophic forgetting in neural networks?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Forgetting to save the model"
+                },
+                {
+                    "id": "B",
+                    "text": "When learning new tasks causes the model to forget previously learned tasks"
+                },
+                {
+                    "id": "C",
+                    "text": "Data loss during training"
+                },
+                {
+                    "id": "D",
+                    "text": "Memory overflow errors"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Catastrophic forgetting occurs when a neural network is trained sequentially on new tasks or data and the resulting parameter updates significantly damage knowledge learned from earlier tasks. For example, a model that performs well on Task A may lose much of that capability after being trained extensively on Task B. This is an important challenge in continual learning. Techniques such as experience replay, rehearsal data, regularization methods like Elastic Weight Consolidation, parameter isolation, and adapter-based strategies can help preserve previously learned capabilities."
+        },
+        {
+            "id": "q3",
+            "category": "RAG",
+            "question": "Which checks help diagnose weak RAG answers? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Inspect retrieved passages"
+                },
+                {
+                    "id": "B",
+                    "text": "Compare claims with context"
+                },
+                {
+                    "id": "C",
+                    "text": "Review query transformation"
+                },
+                {
+                    "id": "D",
+                    "text": "Measure response length"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "C"
+            ],
+            "explanation": "Diagnosing a weak RAG response requires examining the retrieval and generation pipeline rather than looking only at the final answer. Inspecting retrieved passages reveals whether the system retrieved relevant and authoritative evidence. Comparing generated claims against the retrieved context checks faithfulness and can reveal hallucinations or unsupported statements. Reviewing query transformation helps identify whether query rewriting, expansion, or routing changed the user's intent and caused poor retrieval. Response length alone does not indicate whether an answer is accurate, relevant, or grounded, so it is not a primary diagnostic check for RAG quality."
+        }
+    ]
+}

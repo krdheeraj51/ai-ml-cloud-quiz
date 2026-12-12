@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "AI Agents",
+            "question": "What makes AI agent different from basic chatbot?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It always provides correct answers"
+                },
+                {
+                    "id": "B",
+                    "text": "It can plan steps and use tools to complete tasks"
+                },
+                {
+                    "id": "C",
+                    "text": "It works without data"
+                },
+                {
+                    "id": "D",
+                    "text": "It never needs human prompts"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "An AI agent differs from a basic chatbot primarily through its ability to pursue goals by deciding what actions to take. An agent can plan or select steps, invoke tools such as APIs, search systems, databases, calculators, or business applications, observe the results, and continue until the task is completed or a stopping condition is reached. A basic chatbot may mainly generate conversational responses without independently executing multi-step actions. Agentic behavior does not guarantee correct answers, eliminate the need for data, or mean that humans never need to provide instructions."
+        },
+        {
+            "id": "q2",
+            "category": "Claude Code & Developer Workflow",
+            "question": "A coding agent is asked to refactor a payment service. Which instruction is safest and most useful?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Define scope, preserve behavior, add or run tests, and avoid unrelated changes"
+                },
+                {
+                    "id": "B",
+                    "text": "Give unrestricted access and ask it to 'make everything better'"
+                },
+                {
+                    "id": "C",
+                    "text": "Tell it to remove failing tests"
+                },
+                {
+                    "id": "D",
+                    "text": "Ask it to deploy to production without review"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "A scoped task with behavioral expectations and verification steps is easier to review and safer to execute. Sensitive operations and production deployment should have explicit controls."
+        },
+        {
+            "id": "q3",
+            "category": "AI Agents",
+            "question": "An autonomous vehicle needs to make real-time decisions. Which AI paradigm is most suitable?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Batch processing"
+                },
+                {
+                    "id": "B",
+                    "text": "Reinforcement learning with real-time inference"
+                },
+                {
+                    "id": "C",
+                    "text": "Offline data analysis"
+                },
+                {
+                    "id": "D",
+                    "text": "Manual rule-based systems only"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Reinforcement learning is an AI paradigm in which an agent learns to select actions by interacting with an environment and receiving feedback through rewards or penalties. For autonomous driving, learned decision-making policies can help an agent evaluate situations and select actions based on objectives such as safety, navigation, and efficiency. Real-time inference allows the system to process current observations and make timely decisions as road conditions change. Batch processing and offline analysis cannot independently provide the continuous decision-making required during vehicle operation. However, production autonomous vehicles typically combine multiple approaches, including perception models, planning algorithms, control systems, safety constraints, and sometimes reinforcement learning. Reinforcement learning alone is not sufficient to guarantee safe autonomous driving."
+        }
+    ]
+}
