@@ -1,0 +1,82 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "Which of the following are examples of supervised learning tasks? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Predicting house prices from labeled historical sales data"
+                },
+                {
+                    "id": "B",
+                    "text": "Grouping customers into segments without any labels"
+                },
+                {
+                    "id": "C",
+                    "text": "Classifying emails as spam or not spam using labeled examples"
+                },
+                {
+                    "id": "D",
+                    "text": "Reducing the number of features using PCA"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "C"
+            ],
+            "explanation": "Supervised learning trains a model using examples that contain both input features and known target labels or values. Predicting house prices from labeled historical sales data is supervised regression because the target is a continuous numerical value. Classifying emails as spam or not spam from labeled examples is supervised classification because the target is a predefined category. Grouping customers without labels is an unsupervised clustering task, while PCA is generally an unsupervised dimensionality-reduction technique."
+        },
+        {
+            "id": "q2",
+            "category": "Generative AI",
+            "question": "A user asks an LLM for references on a topic, and the model confidently cites a research paper that does not exist. What is this behavior called?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Overfitting"
+                },
+                {
+                    "id": "B",
+                    "text": "Hallucination"
+                },
+                {
+                    "id": "C",
+                    "text": "Tokenization"
+                },
+                {
+                    "id": "D",
+                    "text": "Vanishing gradient"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "This behavior is called hallucination. In generative AI, hallucination occurs when a model generates information that sounds plausible and may be presented confidently but is unsupported, fabricated, or factually incorrect. Inventing a nonexistent research paper, author, citation, URL, or statistic is a common example. Grounding responses in trusted sources, using retrieval, requesting verifiable citations, and validating important claims can help reduce the risk of hallucinated information."
+        },
+        {
+            "id": "q3",
+            "category": "ML",
+            "question": "In machine learning, what is overfitting?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The model performs very well on training data but poorly on new, unseen data"
+                },
+                {
+                    "id": "B",
+                    "text": "The model is too simple to capture the underlying patterns"
+                },
+                {
+                    "id": "C",
+                    "text": "The model was trained on too much data"
+                },
+                {
+                    "id": "D",
+                    "text": "The model has no learnable parameters"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Overfitting occurs when a model learns the training data too closely, including noise or patterns that do not generalize to new examples. An overfit model therefore tends to show strong training performance but noticeably weaker validation or test performance. Common techniques for reducing overfitting include regularization, dropout, early stopping, cross-validation, reducing unnecessary model complexity, and using additional representative training data. A model that is too simple to learn the underlying patterns instead suffers from underfitting."
+        }
+    ]
+}

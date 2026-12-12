@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Prompt Engineering",
+            "question": "Which details can make a prompt more effective for a workplace task? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The intended audience"
+                },
+                {
+                    "id": "B",
+                    "text": "The expected output format"
+                },
+                {
+                    "id": "C",
+                    "text": "Relevant background context"
+                },
+                {
+                    "id": "D",
+                    "text": "An unrelated sample response"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "C"
+            ],
+            "explanation": "Effective prompt engineering involves providing clear instructions and sufficient context so the model understands the task and expected outcome. Specifying the intended audience helps the model adjust its vocabulary, tone, and level of detail. Defining the expected output format, such as JSON, bullet points, tables, or a professional email, helps produce consistent and usable responses. Relevant background context provides the information needed to generate accurate and task-specific content. An unrelated sample response can confuse the model by introducing irrelevant patterns or formatting expectations. Therefore, audience, output format, and relevant context are important elements of an effective workplace prompt."
+        },
+        {
+            "id": "q2",
+            "category": "RAG",
+            "question": "A chunk contains sections from three unrelated topics and retrieves for many queries. What is the best correction?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Increase retrieval top-k"
+                },
+                {
+                    "id": "B",
+                    "text": "Raise generation temperature"
+                },
+                {
+                    "id": "C",
+                    "text": "Add more prompt examples"
+                },
+                {
+                    "id": "D",
+                    "text": "Split by semantic boundaries"
+                }
+            ],
+            "correctAnswer": "D",
+            "explanation": "Semantic chunking divides documents according to meaningful topic boundaries rather than relying exclusively on fixed character or token counts. When a single chunk contains multiple unrelated topics, its embedding may represent a mixture of concepts, causing the chunk to appear relevant to many different queries even when only a small portion matches the user's intent. Splitting the content into coherent, topic-specific chunks produces more focused embeddings and improves retrieval precision. Increasing top-k may introduce additional irrelevant results, raising temperature affects generation randomness, and adding prompt examples does not address the underlying document-chunking problem."
+        },
+        {
+            "id": "q3",
+            "category": "Claude Code & Developer Workflow",
+            "question": "After an AI coding assistant changes code, what should the developer do?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Review the diff and run relevant tests, linters, and integration checks"
+                },
+                {
+                    "id": "B",
+                    "text": "Merge automatically because the assistant wrote it"
+                },
+                {
+                    "id": "C",
+                    "text": "Delete failing tests"
+                },
+                {
+                    "id": "D",
+                    "text": "Assume compilation proves business correctness"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "AI-generated code can contain logic, security, or compatibility errors. Review the diff, run appropriate tests and static checks, and verify behavior before merging or deploying."
+        }
+    ]
+}
