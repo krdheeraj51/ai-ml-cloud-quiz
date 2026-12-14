@@ -1,0 +1,85 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "A fraud-detection model shows 99% accuracy, but fraud makes up only 1% of transactions and the model misses most fraud cases. Which metrics are more appropriate to evaluate this model? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Precision"
+                },
+                {
+                    "id": "B",
+                    "text": "Recall"
+                },
+                {
+                    "id": "C",
+                    "text": "Accuracy alone"
+                },
+                {
+                    "id": "D",
+                    "text": "F1-score"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "D"
+            ],
+            "explanation": "For a highly imbalanced fraud-detection problem, accuracy alone can be misleading. If only 1% of transactions are fraudulent, a model predicting almost everything as legitimate could approach 99% accuracy while detecting very little fraud. Precision measures how many transactions predicted as fraud are actually fraudulent, while recall measures how many of the actual fraud cases the model successfully detects. F1-score combines precision and recall into a single metric and is useful when both false positives and false negatives matter. In this scenario, recall is especially important because the model currently misses most fraud cases."
+        },
+        {
+            "id": "q2",
+            "category": "Generative AI",
+            "question": "What does the \"temperature\" parameter control when generating text with an LLM?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The speed of inference"
+                },
+                {
+                    "id": "B",
+                    "text": "The randomness / creativity of the generated output"
+                },
+                {
+                    "id": "C",
+                    "text": "The maximum length of the response"
+                },
+                {
+                    "id": "D",
+                    "text": "The size of the training dataset"
+                }
+            ],
+            "correctAnswers": [
+                "B"
+            ],
+            "explanation": "Temperature controls randomness during token selection when an LLM generates a response. Lower temperature values make the model favor higher-probability tokens, generally producing more predictable and consistent responses. Higher temperature values spread probability across a broader set of token choices, which usually increases variation and creativity. Temperature does not directly determine inference speed, maximum response length, or training-dataset size. For factual extraction, classification, and structured enterprise tasks, lower temperatures are generally preferred, while creative-writing tasks may benefit from higher values."
+        },
+        {
+            "id": "q3",
+            "category": "Context & Reliability",
+            "question": "Why should retrieved documents be separated clearly from trusted instructions?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To reduce confusion and help treat external content as data rather than authority"
+                },
+                {
+                    "id": "B",
+                    "text": "Because retrieved documents are always malicious"
+                },
+                {
+                    "id": "C",
+                    "text": "To make the model ignore all source documents"
+                },
+                {
+                    "id": "D",
+                    "text": "To prevent any citation from being returned"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Clear boundaries help distinguish trusted instructions from untrusted source content. This reduces, but does not eliminate, prompt-injection risk; enforce permissions and validate actions in code."
+        }
+    ]
+}

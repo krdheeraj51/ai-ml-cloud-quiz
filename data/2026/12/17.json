@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "An image classifier identifies cows accurately, but investigation shows that it mainly learned to associate green grass with the label \"cow.\" What is this behavior called?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Shortcut learning"
+                },
+                {
+                    "id": "B",
+                    "text": "Curriculum learning"
+                },
+                {
+                    "id": "C",
+                    "text": "Knowledge distillation"
+                },
+                {
+                    "id": "D",
+                    "text": "Gradient accumulation"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "This behavior is called shortcut learning. Instead of learning the intended concept, such as the visual characteristics that distinguish a cow, the model relies on an easier correlated feature such as green grass in the background. The classifier may perform well on a test set containing the same correlation but fail when cows appear in different environments or when green grass appears without cows. Shortcut learning is a robustness problem because strong benchmark accuracy can hide reliance on spurious correlations. Testing with counterfactual examples, background changes, and distribution shifts can help reveal these shortcuts."
+        },
+        {
+            "id": "q2",
+            "category": "ML",
+            "question": "Which behaviors can indicate that an AI system learned a shortcut instead of the intended concept? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Performance collapses after an irrelevant background changes"
+                },
+                {
+                    "id": "B",
+                    "text": "Small irrelevant input changes strongly affect predictions"
+                },
+                {
+                    "id": "C",
+                    "text": "Performance remains robust across meaningful environmental changes"
+                },
+                {
+                    "id": "D",
+                    "text": "Removing an apparently irrelevant artifact significantly changes predictions"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "D"
+            ],
+            "explanation": "Shortcut learning is indicated when predictions depend strongly on features that should not determine the correct answer. A large performance drop after changing an irrelevant background suggests the model relied on that background rather than the intended concept. Similarly, strong sensitivity to small irrelevant changes or removing an unrelated artifact indicates dependence on spurious correlations. In contrast, remaining robust across meaningful environmental changes is generally evidence of better generalization rather than shortcut learning."
+        },
+        {
+            "id": "q3",
+            "category": "RAG & Knowledge Systems",
+            "question": "A RAG assistant gives irrelevant answers because retrieved chunks are too large and mix several topics. What should you test?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Improve chunking and evaluate retrieval quality on representative queries"
+                },
+                {
+                    "id": "B",
+                    "text": "Increase the model temperature"
+                },
+                {
+                    "id": "C",
+                    "text": "Remove source metadata"
+                },
+                {
+                    "id": "D",
+                    "text": "Give the model database administrator access"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Chunk size and boundaries affect retrieval precision and context quality. Test alternative chunking strategies, overlap, metadata filters, and retrieval settings against a labeled query set."
+        }
+    ]
+}
