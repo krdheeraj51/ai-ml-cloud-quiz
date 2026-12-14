@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "AI Architecture",
+            "question": "A workflow requires both natural-language reasoning and an exact tax calculation. Where should the calculation run?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Inside the prompt examples"
+                },
+                {
+                    "id": "B",
+                    "text": "Inside the vector index"
+                },
+                {
+                    "id": "C",
+                    "text": "In deterministic application code"
+                },
+                {
+                    "id": "D",
+                    "text": "In the embedding model"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "An exact tax calculation should run in deterministic application code using explicitly implemented and tested tax rules, while the LLM can handle tasks such as understanding the user's request and explaining the result. Deterministic code provides repeatable calculations, precise rounding behavior, validation, and auditable business logic. Prompt examples cannot guarantee exact arithmetic or regulatory correctness, a vector index is designed for retrieval, and an embedding model converts information into numerical representations rather than executing tax calculations. In a production system, the LLM would typically call the deterministic calculation function or service as a tool and then use the returned result in the final response."
+        },
+        {
+            "id": "q2",
+            "category": "Context & Reliability",
+            "question": "What is context engineering in an agent application?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Selecting, organizing, and updating the information provided to the model at each step"
+                },
+                {
+                    "id": "B",
+                    "text": "Increasing temperature until the model remembers more"
+                },
+                {
+                    "id": "C",
+                    "text": "Making every prompt as long as possible"
+                },
+                {
+                    "id": "D",
+                    "text": "Replacing all tools with one enormous prompt"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Context engineering manages the instructions, history, retrieved information, tool results, and state the model needs. Relevant, well-structured context is often better than indiscriminately adding more text."
+        },
+        {
+            "id": "q3",
+            "category": "AI Agents",
+            "question": "Which of the following are typical components of an AI agent architecture? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A planning / reasoning module"
+                },
+                {
+                    "id": "B",
+                    "text": "Memory (short-term and/or long-term)"
+                },
+                {
+                    "id": "C",
+                    "text": "A tool or action interface to interact with external systems"
+                },
+                {
+                    "id": "D",
+                    "text": "A fixed lookup table that replaces the model's reasoning"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "C"
+            ],
+            "explanation": "A typical AI agent architecture combines reasoning, memory, and action capabilities. A planning or reasoning component determines what the agent should do next based on its goal and current observations. Memory allows the agent to maintain short-term task context or retrieve longer-term information when needed. Tool and action interfaces allow the agent to interact with external systems such as APIs, databases, search services, business applications, or code execution environments. A fixed lookup table may be useful in a traditional deterministic application but does not replace the dynamic reasoning and action-selection capabilities that characterize an AI agent."
+        }
+    ]
+}
