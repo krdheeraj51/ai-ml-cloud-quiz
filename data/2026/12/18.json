@@ -2,83 +2,79 @@
 {
   "questions": [
     {
-      "id": "q1",
+      "id": "q4",
       "category": "ML",
-      "question": "An image classifier identifies cows accurately, but investigation shows that it mainly learned to associate green grass with the label \"cow.\" What is this behavior called?",
+      "question": "A machine learning model achieves 99% accuracy on training data but performs poorly on unseen data. What is the most likely problem?",
       "options": [
         {
           "id": "A",
-          "text": "Shortcut learning"
+          "text": "Underfitting"
         },
         {
           "id": "B",
-          "text": "Curriculum learning"
+          "text": "Overfitting"
         },
         {
           "id": "C",
-          "text": "Knowledge distillation"
+          "text": "Feature scaling"
         },
         {
           "id": "D",
-          "text": "Gradient accumulation"
+          "text": "Data normalization"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "This behavior is called shortcut learning. Instead of learning the intended concept, such as the visual characteristics that distinguish a cow, the model relies on an easier correlated feature such as green grass in the background. The classifier may perform well on a test set containing the same correlation but fail when cows appear in different environments or when green grass appears without cows. Shortcut learning is a robustness problem because high benchmark accuracy can hide reliance on spurious correlations. Testing with counterfactual examples, background changes, and distribution shifts can help reveal these shortcuts."
+      "correctAnswer": "B",
+      "explanation": "This is a classic example of overfitting. The model has learned patterns and possibly noise specific to the training data instead of generalizable relationships. As a result, it performs well on training samples but struggles with unseen data. Techniques such as regularization, cross-validation, data augmentation, and collecting more representative training data can help reduce overfitting."
     },
     {
-      "id": "q2",
-      "category": "ML",
-      "question": "Which behaviors can indicate that an AI system learned a shortcut instead of the intended concept? (Select all that apply)",
-      "options": [
-        {
-          "id": "A",
-          "text": "Performance collapses after an irrelevant background changes"
-        },
-        {
-          "id": "B",
-          "text": "Small irrelevant input changes strongly affect predictions"
-        },
-        {
-          "id": "C",
-          "text": "Performance remains robust across meaningful environmental changes"
-        },
-        {
-          "id": "D",
-          "text": "Removing an apparently irrelevant artifact significantly changes predictions"
-        }
-      ],
-      "correctAnswers": [
-        "A",
-        "B",
-        "D"
-      ],
-      "explanation": "Shortcut learning is indicated when predictions depend strongly on features that should not determine the correct answer. A large performance drop after changing an irrelevant background suggests the model relied on that background rather than the intended concept. Similarly, strong sensitivity to small irrelevant changes or removing an unrelated artifact indicates dependence on spurious correlations. In contrast, remaining robust across meaningful environmental changes is generally evidence of better generalization rather than shortcut learning."
-    },
-    {
-      "id": "q3",
+      "id": "q5",
       "category": "RAG & Knowledge Systems",
-      "question": "A RAG assistant gives irrelevant answers because retrieved chunks are too large and mix several topics. What should you test?",
+      "question": "A RAG application retrieves relevant documents, but the LLM frequently generates answers that are not supported by the retrieved context. Which improvement should you prioritize?",
       "options": [
         {
           "id": "A",
-          "text": "Improve chunking and evaluate retrieval quality on representative queries"
+          "text": "Increase the number of retrieved documents without evaluation"
         },
         {
           "id": "B",
-          "text": "Increase the model temperature"
+          "text": "Add clear grounding instructions and evaluate faithfulness against retrieved context"
         },
         {
           "id": "C",
-          "text": "Remove source metadata"
+          "text": "Increase the temperature to generate more creative answers"
         },
         {
           "id": "D",
-          "text": "Give the model database administrator access"
+          "text": "Remove the retrieved context from the prompt"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Chunk size and boundaries directly influence retrieval precision and context quality in a RAG system. When chunks are too large, they may contain multiple unrelated topics, introducing irrelevant information into the LLM context. Test alternative chunking strategies, chunk overlap, metadata filtering, and retrieval configurations against a representative labeled query dataset. Evaluate retrieval metrics such as Precision@K, Recall@K, and Mean Reciprocal Rank (MRR) to identify improvements."
+      "correctAnswer": "B",
+      "explanation": "This problem is related to faithfulness in RAG systems. Even when relevant documents are retrieved, an LLM may generate unsupported claims based on its internal knowledge or assumptions. Clear grounding instructions should encourage the model to answer only using the provided context and acknowledge when information is unavailable. Evaluate faithfulness using representative test cases and tools such as DeepEval. Retrieval relevance and answer faithfulness should be evaluated separately."
+    },
+    {
+      "id": "q6",
+      "category": "ML",
+      "question": "A fraud detection model identifies 98% of legitimate transactions correctly but misses many actual fraudulent transactions. Which evaluation metric should the team examine closely to understand how many actual fraud cases are being detected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Precision"
+        },
+        {
+          "id": "B",
+          "text": "Recall"
+        },
+        {
+          "id": "C",
+          "text": "Mean Squared Error"
+        },
+        {
+          "id": "D",
+          "text": "R-squared"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Recall measures the proportion of actual positive cases correctly identified by the model. In fraud detection, fraudulent transactions are the positive class. Low recall means the model is missing many actual fraud cases, resulting in more false negatives. Recall is calculated as True Positives divided by the sum of True Positives and False Negatives. However, improving recall may reduce precision, so teams should consider the trade-off based on business requirements."
     }
   ]
 }
