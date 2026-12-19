@@ -1,0 +1,80 @@
+
+{
+  "questions": [
+    {
+      "id": "q1",
+      "category": "ML",
+      "question": "A machine learning model achieves 98% accuracy during evaluation. However, the team discovers that a feature containing information collected after the actual prediction event was included during training. What problem does this indicate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data leakage"
+        },
+        {
+          "id": "B",
+          "text": "Feature scaling"
+        },
+        {
+          "id": "C",
+          "text": "Class imbalance"
+        },
+        {
+          "id": "D",
+          "text": "Model underfitting"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "This is data leakage. It occurs when information that would not legitimately be available at prediction time is used during model training or evaluation. In this scenario, the model has access to future information, which can artificially inflate evaluation performance. When deployed in a real environment, the model may perform significantly worse because that information is unavailable. Prevent leakage by carefully validating feature availability, using time-aware data splitting when appropriate, and ensuring preprocessing is fitted only on training data."
+    },
+    {
+      "id": "q2",
+      "category": "RAG & Knowledge Systems",
+      "question": "A RAG application retrieves documents using vector similarity search. However, users frequently search for exact product IDs, technical error codes, and specific keywords that are not retrieved reliably. Which approach should the team evaluate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hybrid search combining vector and keyword retrieval"
+        },
+        {
+          "id": "B",
+          "text": "Increasing the LLM temperature"
+        },
+        {
+          "id": "C",
+          "text": "Removing document embeddings"
+        },
+        {
+          "id": "D",
+          "text": "Increasing the context window without changing retrieval"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Hybrid search combines semantic vector search with keyword-based retrieval, such as BM25. Vector search is useful for finding conceptually related content even when the wording differs, while keyword search is effective for exact terms, product identifiers, and error codes. Combining both approaches can improve retrieval coverage and relevance. Techniques such as Reciprocal Rank Fusion (RRF) can combine rankings from different retrieval methods. The team should evaluate retrieval performance using representative queries and metrics such as Recall@K and MRR."
+    },
+    {
+      "id": "q3",
+      "category": "Agentic AI",
+      "question": "An AI agent receives a request to check the latest order status. It has access to an order-status API, but instead of calling the API, it generates an answer based on assumptions. What should the developer prioritize to improve the agent's reliability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Provide clear tool descriptions and enforce appropriate tool-use conditions"
+        },
+        {
+          "id": "B",
+          "text": "Increase the model temperature to encourage exploration"
+        },
+        {
+          "id": "C",
+          "text": "Remove the tool response from the agent context"
+        },
+        {
+          "id": "D",
+          "text": "Increase the maximum response token limit"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "An agent needs clear instructions about when and how to use its available tools. Tool descriptions should explain their purpose, required inputs, and expected outputs. The developer should also define appropriate tool-use conditions so that requests requiring live order information trigger the API rather than relying on model-generated assumptions. Tool execution results should be incorporated into the agent's context before generating the final response. Reliability can be further improved through tool-call validation, error handling, execution tracing, and evaluation of tool-selection accuracy."
+    }
+  ]
+}
