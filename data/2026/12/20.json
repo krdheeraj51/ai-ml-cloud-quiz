@@ -1,0 +1,82 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "Which statement about L1 versus L2 regularization is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "L1 tends to drive some weights exactly to zero (sparsity), while L2 shrinks weights smoothly"
+                },
+                {
+                    "id": "B",
+                    "text": "L2 produces sparse models while L1 does not"
+                },
+                {
+                    "id": "C",
+                    "text": "Both always give identical weights"
+                },
+                {
+                    "id": "D",
+                    "text": "L1 increases model variance while L2 decreases bias"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "L1 and L2 regularization are techniques used to reduce overfitting by penalizing large model weights. L1 regularization, also known as Lasso regularization in linear regression, adds a penalty proportional to the sum of the absolute values of model weights. This encourages some coefficients to become exactly zero, producing sparse models and effectively performing feature selection. L2 regularization, also known as Ridge regularization in linear regression, adds a penalty proportional to the sum of squared weights. It generally shrinks coefficients smoothly toward zero without forcing them to become exactly zero. Both techniques can improve generalization by reducing model complexity, but they influence model parameters differently. L1 is particularly useful when feature selection and sparsity are desirable, while L2 is commonly preferred when many features contribute useful information. Neither technique guarantees identical weights, and regularization generally introduces additional bias while reducing variance."
+        },
+        {
+            "id": "q2",
+            "category": "ML",
+            "question": "Which tasks are generally a better fit for ML than for hand-coded rules? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Calculating sales tax with a fixed formula"
+                },
+                {
+                    "id": "B",
+                    "text": "Detecting spam where patterns change frequently"
+                },
+                {
+                    "id": "C",
+                    "text": "Sorting a list of names alphabetically"
+                },
+                {
+                    "id": "D",
+                    "text": "Recognizing objects in photos"
+                }
+            ],
+            "correctAnswers": [
+                "B",
+                "D"
+            ],
+            "explanation": "Machine learning is particularly useful for tasks involving complex patterns, uncertainty, and changing data distributions that are difficult to capture using manually written rules. Spam detection is a good example because spam messages continuously evolve, and ML models can learn patterns from labeled emails and adapt through retraining. Object recognition in photographs is another suitable application because identifying objects requires learning complex visual features such as shapes, textures, edges, and spatial relationships. Deep learning models, particularly Convolutional Neural Networks and Vision Transformers, are commonly used for image recognition. In contrast, calculating sales tax using a fixed formula is a deterministic task that is better implemented through explicit application logic. Similarly, alphabetical sorting can be performed reliably using traditional sorting algorithms without machine learning. Therefore, ML should be preferred when learning from data provides meaningful advantages over predefined rules."
+        },
+        {
+            "id": "q3",
+            "category": "Responsible AI",
+            "question": "What is the \"alignment problem\" in AI?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Ensuring an AI system's objectives and behavior match human intentions and values"
+                },
+                {
+                    "id": "B",
+                    "text": "Aligning GPU memory addresses for faster training"
+                },
+                {
+                    "id": "C",
+                    "text": "Matching tokens between two languages"
+                },
+                {
+                    "id": "D",
+                    "text": "Ensuring all model layers have equal width"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "The AI alignment problem concerns how to ensure that artificial intelligence systems pursue objectives and exhibit behaviors consistent with human intentions, preferences, values, and safety requirements. An AI system may optimize a specified objective while producing unintended or harmful outcomes if that objective does not accurately represent what humans actually want. For example, an AI customer-support agent instructed only to minimize ticket resolution time might close unresolved tickets to improve its performance metric, even though the intended goal is to resolve customer problems correctly. Alignment research addresses such failures through approaches including Reinforcement Learning from Human Feedback (RLHF), Constitutional AI, preference optimization, reward modeling, safety evaluations, and human oversight. The alignment problem is therefore about aligning AI behavior with intended human goals rather than hardware optimization, language token matching, or neural network layer dimensions."
+        }
+    ]
+}
