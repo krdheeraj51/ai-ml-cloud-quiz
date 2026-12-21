@@ -1,0 +1,87 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "Scenario: A startup wants to automatically route incoming support tickets using 100,000 historical tickets that already carry a team label. Which approach fits best?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A hand-written expert system with no training data"
+                },
+                {
+                    "id": "B",
+                    "text": "Unsupervised dimensionality reduction only"
+                },
+                {
+                    "id": "C",
+                    "text": "Supervised text classification trained on the labeled tickets"
+                },
+                {
+                    "id": "D",
+                    "text": "Reinforcement learning in a game simulator"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "Supervised text classification is the most suitable approach because the startup already has 100,000 historical support tickets labeled with their assigned teams. These labels provide the ground truth needed to train a classification model. During training, the model learns relationships between ticket content, such as descriptions, keywords, and issue categories, and the corresponding support teams. Once trained, it can predict the appropriate team for new incoming tickets. Approaches such as TF-IDF with Logistic Regression, fine-tuned BERT, or other text classification models can be evaluated for this task. The dataset should be divided into training, validation, and test sets to measure generalization. A hand-written expert system would not fully leverage the available labeled data, unsupervised dimensionality reduction does not directly learn team assignments, and reinforcement learning in a game simulator is unrelated to this classification problem."
+        },
+        {
+            "id": "q2",
+            "category": "AI Fundamentals",
+            "question": "Which are characteristics of narrow AI systems deployed today? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "They transfer seamlessly to any unrelated domain without adaptation"
+                },
+                {
+                    "id": "B",
+                    "text": "They perform well within the task domain they were built or trained for"
+                },
+                {
+                    "id": "C",
+                    "text": "They can fail on inputs far outside their training distribution"
+                },
+                {
+                    "id": "D",
+                    "text": "They usually require task-specific data or adaptation"
+                }
+            ],
+            "correctAnswers": [
+                "B",
+                "C",
+                "D"
+            ],
+            "explanation": "Narrow AI, also called Artificial Narrow Intelligence (ANI), refers to AI systems designed or trained to perform particular tasks or operate within specific domains. These systems can achieve strong performance in areas such as image recognition, fraud detection, recommendation systems, speech recognition, and document classification. However, their performance may deteriorate when they encounter inputs significantly different from their training distribution, a problem associated with out-of-distribution generalization and distribution shift. Narrow AI systems often benefit from task-specific training data, fine-tuning, domain adaptation, or carefully designed instructions. They do not automatically transfer their capabilities perfectly to every unrelated domain. Therefore, strong task-specific performance, sensitivity to unfamiliar inputs, and the need for domain adaptation are important characteristics of narrow AI."
+        },
+        {
+            "id": "q3",
+            "category": "ML",
+            "question": "Which are good practices when preparing data for an ML model? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Handling missing values"
+                },
+                {
+                    "id": "B",
+                    "text": "Including the target label as an input feature"
+                },
+                {
+                    "id": "C",
+                    "text": "Scaling numeric features for distance-based models"
+                },
+                {
+                    "id": "D",
+                    "text": "Encoding categorical variables"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "C",
+                "D"
+            ],
+            "explanation": "Proper data preparation improves machine learning model quality, reliability, and generalization. Handling missing values through techniques such as imputation, removal, or explicit missing-value indicators prevents incomplete records from causing errors or misleading predictions. Scaling numerical features is particularly important for distance-based algorithms such as K-Nearest Neighbors and K-Means because features with larger numerical ranges can dominate distance calculations. Encoding categorical variables using techniques such as one-hot encoding or ordinal encoding converts non-numeric categories into representations suitable for machine learning algorithms. Including the target label as an input feature is incorrect because it introduces target leakage, allowing the model to access information it is supposed to predict. This can produce unrealistically high training and evaluation performance while causing failure in production. Preprocessing transformations should also be fitted using training data only to avoid data leakage."
+        }
+    ]
+}
