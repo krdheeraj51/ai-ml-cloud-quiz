@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "RAG",
+            "question": "What are the different stages of a RAG pipeline? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Data ingestion"
+                },
+                {
+                    "id": "B",
+                    "text": "Manual override"
+                },
+                {
+                    "id": "C",
+                    "text": "Vector retrieval"
+                },
+                {
+                    "id": "D",
+                    "text": "Answer generation"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "C",
+                "D"
+            ],
+            "explanation": "A Retrieval-Augmented Generation (RAG) pipeline typically consists of three major stages: data ingestion, retrieval, and answer generation. During data ingestion, documents are collected, processed, divided into manageable chunks, converted into embeddings, and stored in a vector database or search index. During retrieval, the system processes the user's query and searches for relevant document chunks using vector similarity, keyword search, or hybrid retrieval. During answer generation, the retrieved information is combined with the user's question and provided to a Large Language Model to produce a grounded response. Manual override may be implemented as an optional human-in-the-loop control, but it is not a standard core stage of the RAG pipeline."
+        },
+        {
+            "id": "q2",
+            "category": "AI Fundamentals",
+            "question": "Which statement correctly describes the relationship between AI, machine learning and deep learning?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Machine learning is a subset of deep learning, which is a subset of AI"
+                },
+                {
+                    "id": "B",
+                    "text": "Deep learning is a subset of machine learning, which is a subset of AI"
+                },
+                {
+                    "id": "C",
+                    "text": "AI and machine learning are identical terms"
+                },
+                {
+                    "id": "D",
+                    "text": "Deep learning is a separate field that does not use neural networks"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Artificial Intelligence (AI) is the broad field of developing systems capable of performing tasks associated with human intelligence, such as reasoning, planning, perception, and decision-making. Machine Learning (ML) is a subset of AI that enables systems to learn patterns from data rather than relying exclusively on explicitly programmed rules. Deep Learning (DL) is a subset of machine learning that uses neural networks with multiple layers to learn complex representations. For example, a rule-based expert system belongs to AI, a decision tree classifier belongs to machine learning, and a Transformer-based Large Language Model belongs to deep learning. Therefore, the correct hierarchy is Deep Learning within Machine Learning within Artificial Intelligence."
+        },
+        {
+            "id": "q3",
+            "category": "RAG & Knowledge Systems",
+            "question": "What is the purpose of reranking in a retrieval pipeline?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Reorder candidate passages by relevance to the specific query"
+                },
+                {
+                    "id": "B",
+                    "text": "Generate the final answer without any retrieved evidence"
+                },
+                {
+                    "id": "C",
+                    "text": "Encrypt the vector database"
+                },
+                {
+                    "id": "D",
+                    "text": "Replace document ingestion entirely"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "A reranker scores candidate passages for query relevance and can improve the order of results after initial retrieval. Its benefit should be measured against latency and cost."
+        }
+    ]
+}
