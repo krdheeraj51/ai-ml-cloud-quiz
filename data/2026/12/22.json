@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Deep Learning",
+            "question": "How does dropout behave at inference time?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It is applied with a higher rate"
+                },
+                {
+                    "id": "B",
+                    "text": "It is applied only to the output layer"
+                },
+                {
+                    "id": "C",
+                    "text": "It is replaced by L1 regularization"
+                },
+                {
+                    "id": "D",
+                    "text": "It is disabled and the full network is used, with activations scaled consistently"
+                }
+            ],
+            "correctAnswer": "D",
+            "explanation": "Dropout is a regularization technique used during neural network training to reduce overfitting. During training, it randomly disables a proportion of neurons or activations, preventing the network from relying too heavily on specific connections. At inference time, dropout is normally disabled so the full network participates in making predictions. In the commonly used inverted dropout implementation, activations are scaled during training by the inverse of the probability of retaining a neuron, ensuring that no additional scaling is required during inference. This produces stable and consistent predictions while preserving the regularization benefits learned during training. Dropout is not replaced by L1 regularization, nor is it applied at a higher rate during inference."
+        },
+        {
+            "id": "q2",
+            "category": "Generative AI",
+            "question": "Scenario: A compliance chatbot must return the same answer for identical prompts so answers can be audited. Which setting is most appropriate?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "High temperature with top-p 1.0"
+                },
+                {
+                    "id": "B",
+                    "text": "A larger context window"
+                },
+                {
+                    "id": "C",
+                    "text": "Temperature at or near 0 (greedy-like decoding)"
+                },
+                {
+                    "id": "D",
+                    "text": "Higher max output tokens"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "Temperature controls randomness during token selection in Large Language Models. Setting temperature at or near zero makes the model strongly favor the highest-probability tokens, producing more predictable and consistent responses across repeated requests. This is particularly useful in compliance, financial reporting, legal document processing, and other enterprise applications where consistency and auditability are important. However, temperature zero does not guarantee perfectly identical outputs because model-serving infrastructure, model updates, and numerical computation differences may still introduce variation. Production compliance systems should additionally use fixed model versions, controlled prompts, structured outputs, deterministic validation rules, and request-response logging to support reproducibility and auditing. Increasing temperature introduces more randomness, while context-window size and maximum output tokens do not directly control response determinism."
+        },
+        {
+            "id": "q3",
+            "category": "RAG & Knowledge Systems",
+            "question": "A retrieved passage is relevant but does not contain the answer. What should a grounded assistant do?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Explain that the available evidence is insufficient or retrieve more evidence"
+                },
+                {
+                    "id": "B",
+                    "text": "Invent a likely answer and cite the passage anyway"
+                },
+                {
+                    "id": "C",
+                    "text": "Claim the passage proves the answer"
+                },
+                {
+                    "id": "D",
+                    "text": "Always answer with the most popular guess"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Relevance is not the same as evidence sufficiency. The system should distinguish support from gaps, optionally retrieve more sources, and avoid unsupported claims or misleading citations."
+        }
+    ]
+}
