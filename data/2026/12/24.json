@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "RAG",
+            "question": "A company wants a chatbot that answers questions from its internal policy documents, which are updated frequently. They want accurate, up-to-date answers without retraining the model each time. Which approach is most suitable?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Train a new large language model from scratch every month"
+                },
+                {
+                    "id": "B",
+                    "text": "Use Retrieval-Augmented Generation (RAG) over the policy documents"
+                },
+                {
+                    "id": "C",
+                    "text": "Increase the model's temperature setting"
+                },
+                {
+                    "id": "D",
+                    "text": "Reduce the model's context window"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Retrieval-Augmented Generation (RAG) is well suited to frequently changing enterprise knowledge. Instead of retraining the language model whenever a policy changes, the organization can update the underlying document repository or search index. At query time, RAG retrieves the most relevant current policy content and provides that information to the LLM as grounding context. This separates relatively stable model capabilities from frequently changing business knowledge. Increasing temperature affects generation variability, while reducing the context window would limit how much information the model can consider."
+        },
+        {
+            "id": "q2",
+            "category": "ML",
+            "question": "What is the main purpose of splitting data into training and test sets?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To speed up model training"
+                },
+                {
+                    "id": "B",
+                    "text": "To evaluate how well the model generalizes to unseen data"
+                },
+                {
+                    "id": "C",
+                    "text": "To increase the size of the dataset"
+                },
+                {
+                    "id": "D",
+                    "text": "To automatically remove outliers"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "The training set is used to learn model parameters, while the test set is held back from training and used to evaluate performance on unseen examples. This separation helps determine whether the model has learned generalizable patterns rather than simply memorizing its training data. A large difference between training and test performance can reveal problems such as overfitting. In a more complete machine learning workflow, a separate validation set is often used for hyperparameter tuning and model selection, leaving the test set for final evaluation."
+        },
+        {
+            "id": "q3",
+            "category": "Production Reliability",
+            "question": "The Claude API intermittently returns rate-limit errors. What is a robust response?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Use bounded exponential backoff with jitter, respect retry guidance, and monitor usage"
+                },
+                {
+                    "id": "B",
+                    "text": "Retry continuously with no delay"
+                },
+                {
+                    "id": "C",
+                    "text": "Increase concurrency without limit"
+                },
+                {
+                    "id": "D",
+                    "text": "Treat every rate limit as a permanent authentication failure"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Transient rate limits should be handled with bounded retries, backoff, jitter, and any supplied retry guidance. Also apply concurrency limits and monitor usage so retries do not amplify load."
+        }
+    ]
+}
