@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Deep Learning",
+            "question": "Which are strategies to stabilize the training of deep networks? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Gradient clipping"
+                },
+                {
+                    "id": "B",
+                    "text": "Learning-rate warmup"
+                },
+                {
+                    "id": "C",
+                    "text": "Initializing all weights to zero"
+                },
+                {
+                    "id": "D",
+                    "text": "Normalization layers"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "D"
+            ],
+            "explanation": "Several techniques help stabilize deep neural network training. Gradient clipping limits gradient magnitude to prevent excessively large parameter updates, particularly when exploding gradients occur. Learning-rate warmup gradually increases the learning rate during early training, reducing the risk of unstable updates before the model reaches a more stable optimization regime. Normalization layers, such as Layer Normalization and Batch Normalization, help control activation distributions and can improve optimization stability. Initializing all weights to zero is generally inappropriate because it prevents neurons within the same layer from learning different features due to the symmetry problem. Instead, initialization techniques such as Xavier or He initialization are commonly used."
+        },
+        {
+            "id": "q2",
+            "category": "Deep Learning",
+            "question": "Why do Transformers need positional encodings?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "They compress the embeddings"
+                },
+                {
+                    "id": "B",
+                    "text": "They replace the feed-forward layers"
+                },
+                {
+                    "id": "C",
+                    "text": "They prevent overfitting"
+                },
+                {
+                    "id": "D",
+                    "text": "Self-attention is permutation-invariant and has no inherent notion of token order"
+                }
+            ],
+            "correctAnswer": "D",
+            "explanation": "The self-attention mechanism does not inherently encode the positions of tokens in a sequence. More precisely, self-attention without positional information is permutation-equivariant: rearranging input tokens rearranges the corresponding outputs without providing an independent understanding of their original order. However, word order is essential for understanding language. For example, 'The dog chased the cat' and 'The cat chased the dog' contain the same words but express different meanings. Positional encodings or positional representation techniques provide information about token positions and relative relationships, allowing Transformers to distinguish different token orders. Modern Transformers may use absolute positional embeddings, relative positional representations, or Rotary Position Embeddings (RoPE). Positional encoding is not primarily intended to compress embeddings, replace feed-forward layers, or prevent overfitting."
+        },
+        {
+            "id": "q3",
+            "category": "Generative AI",
+            "question": "Scenario: A 400-page contract far exceeds the model's context window. Which approach is most reasonable?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Paste the entire contract anyway and hope the model truncates sensibly"
+                },
+                {
+                    "id": "B",
+                    "text": "Chunk the document and retrieve or hierarchically summarize only the relevant sections"
+                },
+                {
+                    "id": "C",
+                    "text": "Reduce the temperature to 0"
+                },
+                {
+                    "id": "D",
+                    "text": "Ask the model to memorize the contract"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Large Language Models have finite context windows, which limit how much information they can process within a single request. When a 400-page contract exceeds that limit, the most practical solution is to divide the document into smaller, meaningful sections. For question answering, a Retrieval-Augmented Generation (RAG) approach can identify and retrieve the most relevant contract clauses before passing them to the model. For comprehensive contract analysis or summarization, hierarchical summarization can process individual sections and combine their findings into a structured final result. Important legal details such as obligations, exceptions, dates, definitions, and cross-references should be preserved and verified against the original document. Reducing temperature affects output randomness but does not increase context capacity. Asking the model to memorize the contract or relying on arbitrary truncation cannot ensure complete and accurate analysis."
+        }
+    ]
+}
