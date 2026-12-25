@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Generative AI",
+            "question": "A developer needs an LLM to return answers in a strict JSON format and follow specific rules, without retraining the model. Which techniques can help? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Clear instructions with a few examples in the prompt (few-shot prompting)"
+                },
+                {
+                    "id": "B",
+                    "text": "Specifying an output schema / using structured output features"
+                },
+                {
+                    "id": "C",
+                    "text": "Deleting the model's tokenizer"
+                },
+                {
+                    "id": "D",
+                    "text": "Using a system prompt that defines the role and constraints"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "B",
+                "D"
+            ],
+            "explanation": "Several inference-time techniques can improve compliance without retraining the model. Few-shot prompting demonstrates the expected behavior and JSON structure through examples. Structured-output or schema features provide stronger constraints on required fields, types, and response format. A system prompt can establish persistent instructions, roles, and behavioral constraints for the request. These techniques can also be combined with application-side schema validation and retries for greater reliability. The tokenizer is a fundamental component that converts text into tokens for model processing; deleting the tokenizer would break normal model operation rather than improve JSON compliance."
+        },
+        {
+            "id": "q2",
+            "category": "Generative AI",
+            "question": "What is the setting you enable to hold more information before the memory reset?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Higher Temperature"
+                },
+                {
+                    "id": "B",
+                    "text": "Increase context"
+                },
+                {
+                    "id": "C",
+                    "text": "Better and newer models"
+                },
+                {
+                    "id": "D",
+                    "text": "AI models fair usage guardrails"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "The context window determines how much information a Large Language Model can consider during a single request, including system instructions, conversation history, user messages, retrieved documents, and tool results. Increasing the available context window allows the model to process more information before older content must be removed, summarized, or managed by the application. For example, a model supporting a 128K-token context window can accommodate substantially more text than one limited to 8K tokens. However, a larger context window does not create permanent memory or guarantee perfect recall of earlier information. Temperature controls generation randomness, while model selection and usage guardrails do not directly represent the context-size setting."
+        },
+        {
+            "id": "q3",
+            "category": "Production Reliability",
+            "question": "What should application logs capture for debugging AI requests while protecting privacy?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Request IDs, timings, status, model/config metadata, and carefully governed content logging"
+                },
+                {
+                    "id": "B",
+                    "text": "API keys and all user secrets in plaintext"
+                },
+                {
+                    "id": "C",
+                    "text": "Only the final answer with no request context"
+                },
+                {
+                    "id": "D",
+                    "text": "Nothing, because AI systems cannot be debugged"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Useful observability includes request identifiers, latency, errors, model settings, token usage, and tool outcomes. Treat prompts and outputs as potentially sensitive; minimize, redact, restrict, and retain logs according to policy."
+        }
+    ]
+}
