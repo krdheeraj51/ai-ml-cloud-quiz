@@ -1,0 +1,83 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Agentic AI",
+            "question": "What is the primary difference between an AI workflow and an AI agent?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Workflows use LLMs, whereas agents do not require LLMs"
+                },
+                {
+                    "id": "B",
+                    "text": "Workflows follow predefined execution paths, whereas agents dynamically decide their next actions based on the task and available information"
+                },
+                {
+                    "id": "C",
+                    "text": "Agents can only execute a single task, whereas workflows can execute multiple tasks"
+                },
+                {
+                    "id": "D",
+                    "text": "Workflows cannot interact with external tools, whereas agents can"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "The primary distinction between workflows and agents is how their execution is controlled. In an AI workflow, developers define the execution sequence and determine how different components interact. LLMs may perform specific tasks within individual steps, but the overall process follows predefined logic. In an AI agent, the LLM dynamically directs the execution process by deciding which actions to take, which tools to invoke, and whether additional steps are required based on the available context and previous results. Both workflows and agents can use LLMs and external tools. However, workflows generally provide more predictable execution, while agents offer greater flexibility for complex and open-ended tasks."
+        },
+        {
+            "id": "q2",
+            "category": "Agentic AI",
+            "question": "Scenario: A company wants to build an AI-powered customer support system. Incoming queries must be classified into billing, technical support, or account management categories. Each category has a predefined processing sequence and response-generation process. Which architecture is most appropriate?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A fully autonomous agent that independently determines every processing step"
+                },
+                {
+                    "id": "B",
+                    "text": "An evaluator-optimizer architecture that repeatedly generates and evaluates responses"
+                },
+                {
+                    "id": "C",
+                    "text": "A workflow using a routing pattern to classify queries and direct them to predefined processing paths"
+                },
+                {
+                    "id": "D",
+                    "text": "An orchestrator-workers architecture where multiple agents dynamically determine all subtasks"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "A workflow with a routing pattern is appropriate because the company's customer support process has predefined categories and processing sequences. The routing component first classifies incoming queries into billing, technical support, or account management. Based on the classification result, the application directs the query to the corresponding specialized workflow. Each workflow follows predefined execution steps. This architecture provides predictable behavior, easier debugging, and better control over business processes. A fully autonomous agent or orchestrator-workers architecture would introduce unnecessary complexity because the processing paths are already known. An evaluator-optimizer pattern is primarily intended for iterative improvement of generated outputs rather than query classification and routing."
+        },
+        {
+            "id": "q3",
+            "category": "Agentic AI",
+            "question": "Which of the following characteristics are associated with an AI agent rather than a strictly predefined workflow? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Dynamically selecting tools based on the current task"
+                },
+                {
+                    "id": "B",
+                    "text": "Following an execution sequence completely predefined by the developer"
+                },
+                {
+                    "id": "C",
+                    "text": "Using tool execution results as observations to decide the next action"
+                },
+                {
+                    "id": "D",
+                    "text": "Determining whether additional actions are necessary before completing the task"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "C",
+                "D"
+            ],
+            "explanation": "AI agents are characterized by their ability to dynamically direct their execution based on the task, available tools, and observations from previous actions. An agent can select an appropriate tool, execute an action, examine the returned result, and decide whether another action is required. This creates an iterative feedback loop that allows the agent to adapt its behavior while working toward a goal. Option B describes a strictly predefined workflow in which the developer determines the execution sequence in advance. Although workflows can include conditional branches and loops, their overall orchestration is controlled by application-defined logic rather than dynamically directed by the LLM. Developers must also establish appropriate constraints, tool permissions, and stopping conditions when building agents."
+        }
+    ]
+}
