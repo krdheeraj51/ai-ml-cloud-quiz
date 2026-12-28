@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "Machine Learning",
+            "question": "Scenario: Training loss keeps falling but validation loss starts rising after epoch 12. What is the most appropriate response?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Apply early stopping and/or stronger regularization"
+                },
+                {
+                    "id": "B",
+                    "text": "Increase the learning rate and train longer"
+                },
+                {
+                    "id": "C",
+                    "text": "Remove the validation set"
+                },
+                {
+                    "id": "D",
+                    "text": "Add more layers"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "When training loss continues decreasing while validation loss starts increasing, the model is likely overfitting the training data rather than learning patterns that generalize to unseen examples. Early stopping prevents unnecessary training by monitoring validation performance, while stronger regularization techniques such as dropout, L2 weight decay, or data augmentation can reduce overfitting. Increasing the learning rate and training longer does not directly address overfitting and may destabilize optimization, while removing the validation set eliminates an important way to detect generalization problems. Adding more layers increases model capacity and may worsen overfitting. In production, configure early stopping to monitor validation loss and restore the model weights from the epoch with the best validation performance."
+        },
+        {
+            "id": "q2",
+            "category": "Generative AI",
+            "question": "Why does a KV cache speed up autoregressive LLM inference?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It stores final answers for repeated prompts"
+                },
+                {
+                    "id": "B",
+                    "text": "It reduces the model's parameter count"
+                },
+                {
+                    "id": "C",
+                    "text": "Keys and values of earlier tokens are reused, so each step computes attention only for the new token"
+                },
+                {
+                    "id": "D",
+                    "text": "It compresses the vocabulary"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "A Key-Value (KV) cache improves autoregressive language model inference by storing the attention keys and values computed for previously processed tokens. During generation, the model reuses these cached representations instead of recomputing them, calculating new key and value representations for the current token while attending to the cached history. Option C correctly describes this mechanism, whereas option A refers to answer caching, option B incorrectly suggests changing the model's parameter count, and option D concerns vocabulary compression rather than attention computation. For example, when generating a response containing hundreds of tokens, KV caching avoids repeatedly recomputing attention projections for the entire preceding sequence. This reduces redundant computation and improves generation latency, although the cache consumes additional memory."
+        },
+        {
+            "id": "q3",
+            "category": "Production Reliability",
+            "question": "Why should an agent have a maximum step count or budget?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To prevent runaway loops and bound latency and cost"
+                },
+                {
+                    "id": "B",
+                    "text": "To guarantee every answer is correct"
+                },
+                {
+                    "id": "C",
+                    "text": "To allow unlimited tool execution"
+                },
+                {
+                    "id": "D",
+                    "text": "To replace all authorization checks"
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Step, time, and token budgets constrain runaway behavior and make costs more predictable. They should be paired with sensible stopping conditions, error handling, and safe fallbacks."
+        }
+    ]
+}

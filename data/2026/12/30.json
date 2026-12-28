@@ -1,0 +1,82 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "ML",
+            "question": "Which are valid reasons to use k-fold cross-validation? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Estimate generalization performance when data is limited"
+                },
+                {
+                    "id": "B",
+                    "text": "Guarantee that the model will never overfit"
+                },
+                {
+                    "id": "C",
+                    "text": "Tune hyperparameters without touching the final test set"
+                },
+                {
+                    "id": "D",
+                    "text": "Remove the need to ever hold out a final test set"
+                }
+            ],
+            "correctAnswers": [
+                "A",
+                "C"
+            ],
+            "explanation": "K-fold cross-validation is a model evaluation technique that divides the available development dataset into k approximately equal subsets called folds. The model is trained k times, using k-1 folds for training and the remaining fold for validation. For example, in 5-fold cross-validation, the model is trained five times, with each fold serving as the validation set once. The validation scores are then aggregated to estimate how well the model generalizes to unseen data. This is particularly useful when training data is limited because every example contributes to validation during one iteration and training during the others. Cross-validation also supports hyperparameter tuning and model selection without using the final test set. However, it does not guarantee that overfitting will never occur, and a separate untouched test set remains valuable for obtaining an unbiased final performance estimate. When cross-validation is used for hyperparameter tuning, nested cross-validation can provide a less biased estimate of the model-selection procedure."
+        },
+        {
+            "id": "q2",
+            "category": "AI Security",
+            "question": "An AI agent is given access to send emails and delete files on behalf of a user. Which practice best reduces the risk of harmful actions?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Grant unrestricted permissions so the agent works efficiently"
+                },
+                {
+                    "id": "B",
+                    "text": "Apply least-privilege access and require human approval for high-impact actions"
+                },
+                {
+                    "id": "C",
+                    "text": "Disable logging to improve performance"
+                },
+                {
+                    "id": "D",
+                    "text": "Allow the agent to modify its own permissions as needed"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "AI agents capable of performing real-world actions must operate within clearly defined security boundaries. The principle of least privilege ensures that an agent receives only the permissions necessary to complete its assigned tasks. For example, an email assistant may be permitted to read messages and prepare drafts but should require explicit user approval before sending sensitive emails. Similarly, a file-management agent should require confirmation before permanently deleting important files. Human-in-the-loop approval provides an additional safeguard for high-impact, irreversible, or sensitive operations. Production systems should also implement role-based access control (RBAC), audit logging, tool-input validation, and authorization checks. Granting unrestricted permissions, disabling logs, or allowing agents to modify their own permissions increases the risk of unauthorized actions, accidental data loss, and security incidents."
+        },
+        {
+            "id": "q3",
+            "category": "Reinforcement Learning",
+            "question": "Scenario: A warehouse robot learns to navigate shelves by trial and error, receiving a positive signal when it delivers an item quickly. Which paradigm is this?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Supervised classification"
+                },
+                {
+                    "id": "B",
+                    "text": "Reinforcement learning"
+                },
+                {
+                    "id": "C",
+                    "text": "Unsupervised clustering"
+                },
+                {
+                    "id": "D",
+                    "text": "Symbolic rule-based reasoning"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Reinforcement learning is a machine learning paradigm in which an agent learns how to make decisions by interacting with an environment and receiving feedback through rewards or penalties. In this scenario, the warehouse robot acts as the agent, the warehouse represents the environment, and actions include moving, turning, avoiding obstacles, and selecting navigation paths. The robot receives a positive reward when it delivers an item quickly, encouraging it to learn more efficient navigation strategies. Over repeated interactions, the agent learns a policy that attempts to maximize cumulative reward. This differs from supervised learning, where models learn from labeled input-output examples, and unsupervised learning, where algorithms discover patterns without explicit reward signals. Symbolic rule-based reasoning relies on predefined rules rather than learning through trial-and-error feedback. In real-world robotics, reinforcement learning is commonly combined with perception, motion planning, safety constraints, and simulation-based training to reduce the risks associated with physical exploration."
+        }
+    ]
+}
