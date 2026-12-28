@@ -1,0 +1,82 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "RAG",
+            "question": "Which strategy helps avoid context overloading when the retrieved documents exceed token limits?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Summarize or extract only the most relevant passages before including them in the prompt."
+                },
+                {
+                    "id": "B",
+                    "text": "Truncate randomly at the end."
+                },
+                {
+                    "id": "C",
+                    "text": "Include all documents and ignore token limits."
+                },
+                {
+                    "id": "D",
+                    "text": "Compress documents by removing punctuation."
+                }
+            ],
+            "correctAnswer": "A",
+            "explanation": "Context overloading occurs when retrieved documents exceed the language model's available context window or consume too much of its token budget. Summarizing documents or extracting the most relevant passages reduces token usage while preserving information needed to answer the user's question. Random truncation can remove important evidence, including all documents may exceed token limits, and removing punctuation provides limited compression while potentially damaging meaning. In production RAG systems, relevance-based reranking and contextual compression can help select the most useful passages before sending them to the language model."
+        },
+        {
+            "id": "q2",
+            "category": "AI Agents",
+            "question": "Which statements about the ReAct (reason + act) pattern in agents are correct? (Select all that apply)",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It forbids the agent from ever calling tools"
+                },
+                {
+                    "id": "B",
+                    "text": "Observations from tools feed back into the next reasoning step"
+                },
+                {
+                    "id": "C",
+                    "text": "Executing all candidate actions simultaneously every step"
+                },
+                {
+                    "id": "D",
+                    "text": "It interleaves reasoning traces with actions"
+                }
+            ],
+            "correctAnswers": [
+                "B",
+                "D"
+            ],
+            "explanation": "ReAct stands for Reasoning and Acting and is an agent pattern that combines reasoning steps with actions such as calling external tools. Option B is correct because observations returned by tools are incorporated into subsequent reasoning steps, allowing the agent to update its decisions based on new information. Option D is correct because ReAct interleaves reasoning traces with actions rather than separating reasoning and execution into completely independent phases. Option A is incorrect because tool usage is central to ReAct, while option C is incorrect because the pattern does not require executing every possible action simultaneously. For example, a ReAct agent can search a knowledge base, examine the retrieved information, and decide whether another search is necessary before producing its final answer."
+        },
+        {
+            "id": "q3",
+            "category": "Machine Learning",
+            "question": "Scenario: A fraud model reports 99.8% accuracy on data where only 0.2% of transactions are fraudulent, yet it catches no fraud. What explains this?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The model is underfitting because accuracy is too high"
+                },
+                {
+                    "id": "B",
+                    "text": "It predicts the majority (non-fraud) class every time, so accuracy is misleading under class imbalance"
+                },
+                {
+                    "id": "C",
+                    "text": "The test set was too large"
+                },
+                {
+                    "id": "D",
+                    "text": "The loss function is non-differentiable"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Class imbalance occurs when one class has significantly more examples than another, making overall accuracy potentially misleading. If only 0.2% of transactions are fraudulent, a model that predicts every transaction as non-fraudulent achieves 99.8% accuracy while detecting zero fraudulent transactions. Option B correctly explains this behavior, while the other options do not establish why the model achieves high accuracy without identifying fraud. For example, in a dataset containing 10,000 transactions with 20 fraudulent cases, predicting every transaction as legitimate produces 9,980 correct predictions but zero fraud detections. For fraud detection systems, evaluate minority-class recall, precision, F1-score, and precision-recall AUC rather than relying exclusively on accuracy."
+        }
+    ]
+}
