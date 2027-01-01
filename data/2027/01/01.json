@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "LLM Evaluation",
+            "question": "In test_TaskCompletion.py, which Blackbox class wraps the agent's input and output into a format DeepEval can evaluate?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "ConversationalTestCase"
+                },
+                {
+                    "id": "B",
+                    "text": "Golden"
+                },
+                {
+                    "id": "C",
+                    "text": "LLMTestCase"
+                },
+                {
+                    "id": "D",
+                    "text": "EvaluationDataset"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "LLMTestCase is DeepEval's core container for single-turn evaluation. It holds fields such as input, actual_output, expected_output, retrieval_context, and tools_called, which metrics read when scoring. In black-box testing, the agent is treated as opaque: you send it an input, capture its output, and wrap both in an LLMTestCase. A Golden is different because it stores the reference data (input and expected values) before the agent runs, so it has no actual output yet. An EvaluationDataset is a collection of goldens or test cases, not the wrapper for a single interaction. ConversationalTestCase is used for multi-turn conversations, not a single input/output pair."
+        },
+        {
+            "id": "q2",
+            "category": "LLM Evaluation",
+            "question": "What is the purpose of the @observe(name=\"support_agent\") decorator in the test file?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To cache the agent's response so the same query isn't executed twice"
+                },
+                {
+                    "id": "B",
+                    "text": "To create the outer trace span that DeepEval uses to capture the agent's full execution sequence"
+                },
+                {
+                    "id": "C",
+                    "text": "To validate that the agent's return value is a non-empty string"
+                },
+                {
+                    "id": "D",
+                    "text": "To log all errors to a file named support_agent.log"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "The @observe decorator is DeepEval's tracing mechanism. Applied to the agent's top-level function, it creates the outer span, the root of the trace, named support_agent. Any decorated functions called inside it, such as tool functions or LLM calls, become nested child spans. This produces a full tree of the agent's execution: which tools ran, in what order, with what inputs, and what they returned. Trace-dependent metrics such as ToolCorrectnessMetric and TaskCompletionMetric read this tree to score the agent's behaviour. The decorator does not cache responses, validate return types, or write log files. Its only job is to capture execution for evaluation and observability."
+        },
+        {
+            "id": "q3",
+            "category": "LLM Evaluation",
+            "question": "Why does test_TracingComponentsTest.py call update_current_trace(expected_tools=golden.expected_tools) inside the wrapper function?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To stop the agent from calling tools that aren't in the expected list"
+                },
+                {
+                    "id": "B",
+                    "text": "To override the agent's tool selection at runtime before it executes"
+                },
+                {
+                    "id": "C",
+                    "text": "Because DeepEval reads expected_tools from the trace object, not directly from the golden — it must be explicitly copied into the trace"
+                },
+                {
+                    "id": "D",
+                    "text": "Because expected_tools is a required argument for TaskCompletionMetric"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "With trace-based evaluation, metrics score the trace that was captured during the run, not the golden directly. The golden holds the reference data, including the list of tools the agent should call, but that data does not automatically reach the trace. Calling update_current_trace(expected_tools=golden.expected_tools) attaches the expected tools to the active trace, so ToolCorrectnessMetric can compare them with the tools actually recorded during execution. Without this call, the metric would have nothing to compare against. The call does not restrict or override the agent's behaviour, because the agent still chooses tools freely. expected_tools is also not a required input for TaskCompletionMetric, which judges whether the goal was achieved."
+        }
+    ]
+}

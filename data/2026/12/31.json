@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "LLM Evaluation",
+            "question": "If a DeepEval metric only evaluates the agent's final reply, is tracing required?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Yes — tracing is always required for every DeepEval metric"
+                },
+                {
+                    "id": "B",
+                    "text": "No — if a metric only reads the final reply, tracing is not required. Tracing is needed only when the metric must look inside the agent's steps"
+                },
+                {
+                    "id": "C",
+                    "text": "Yes — tracing is required whenever an LLM judge is used"
+                },
+                {
+                    "id": "D",
+                    "text": "No — tracing is never used in DeepEval"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "DeepEval supports two styles of evaluation: end-to-end (black-box) and component-level (white-box). In end-to-end evaluation, metrics such as AnswerRelevancyMetric score only the final input and output, which are captured in an LLMTestCase, so no tracing is required. Tracing becomes necessary when a metric must inspect what happened inside the agent, such as which tools were called, in what order, and with which arguments. Metrics like ToolCorrectnessMetric, TaskCompletionMetric, and StepEfficiencyMetric rely on that trace data. Tracing is not mandatory for every metric, and it is not tied to whether an LLM judge is used. It depends only on whether the metric needs visibility into intermediate execution steps."
+        },
+        {
+            "id": "q2",
+            "category": "LLM Evaluation",
+            "question": "What is the purpose of the threshold parameter on a DeepEval metric?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To set the maximum number of test cases evaluated in one run"
+                },
+                {
+                    "id": "B",
+                    "text": "To define the minimum score (0–1) at which the metric is considered passing"
+                },
+                {
+                    "id": "C",
+                    "text": "To set a timeout for the judge LLM's response"
+                },
+                {
+                    "id": "D",
+                    "text": "To limit how many retries are made when an evaluation fails"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "Every DeepEval metric produces a score between 0 and 1, and the threshold sets the pass/fail cut-off for that score. If the threshold is 0.7, a score of 0.8 passes and a score of 0.5 fails. This turns continuous quality scores into clear test results that work with pytest-style assertions and CI/CD pipelines, where a failing metric can block a deployment. Choosing the threshold is a practical trade-off: a strict threshold catches more regressions but may flag acceptable responses, while a loose one lets weaker outputs through. Teams usually calibrate thresholds by reviewing scored samples manually. The threshold does not control batch size, timeouts, or retries."
+        },
+        {
+            "id": "q3",
+            "category": "LLM Evaluation",
+            "question": "Which of the following is a deterministic metric — one that requires no LLM judge?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "TaskCompletionMetric"
+                },
+                {
+                    "id": "B",
+                    "text": "AnswerRelevancyMetric"
+                },
+                {
+                    "id": "C",
+                    "text": "ToolCorrectnessMetric"
+                },
+                {
+                    "id": "D",
+                    "text": "FaithfulnessMetric"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "ToolCorrectnessMetric is deterministic because it compares the tools the agent actually called with the list of expected tools. The comparison is a straightforward match, so it needs no LLM reasoning, and the same input always produces the same score. This makes it fast, cheap, and fully reproducible, which suits regression testing in CI pipelines. The other options all use an LLM as a judge. TaskCompletionMetric judges whether the agent achieved the user's goal, AnswerRelevancyMetric judges whether the response addresses the question, and FaithfulnessMetric judges whether claims are supported by retrieved context. LLM-judged metrics can capture nuance but add cost, latency, and some variability between runs."
+        }
+    ]
+}
