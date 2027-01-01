@@ -1,0 +1,79 @@
+{
+    "questions": [
+        {
+            "id": "q1",
+            "category": "LLM Evaluation",
+            "question": "What does ToolCorrectnessMetric compare at evaluation time?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The agent's response text against the expected output string"
+                },
+                {
+                    "id": "B",
+                    "text": "The speed of each tool call against a configured time limit"
+                },
+                {
+                    "id": "C",
+                    "text": "The set of actual tool calls made during the run against the expected_tools list from the golden"
+                },
+                {
+                    "id": "D",
+                    "text": "Whether each tool returned a non-empty result"
+                }
+            ],
+            "correctAnswer": "C",
+            "explanation": "ToolCorrectnessMetric checks whether an agent used the right tools. It compares the tools actually called during the run, captured through tracing or the tools_called field, with the expected tools defined in the golden. For example, if a refund query is expected to call lookup_order and issue_refund but the agent only calls lookup_order, the score drops. Depending on configuration, it can also consider tool input parameters, outputs, and call order. It does not compare response text, which is the job of output-based metrics such as GEval or AnswerRelevancyMetric. It also does not measure latency or whether tools returned results. Because the comparison is deterministic, it is reliable for regression testing agent workflows."
+        },
+        {
+            "id": "q2",
+            "category": "LLM Evaluation",
+            "question": "What does evals_iterator() do in this test file?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Evaluates all goldens simultaneously in parallel"
+                },
+                {
+                    "id": "B",
+                    "text": "Yields each golden one at a time, runs the agent live, captures the trace, then scores — all inside the loop"
+                },
+                {
+                    "id": "C",
+                    "text": "Is a standard Python iterator with no DeepEval-specific behaviour"
+                },
+                {
+                    "id": "D",
+                    "text": "Only iterates through goldens that have an expected_output field"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "evals_iterator() is a DeepEval dataset method built for component-level, trace-based evaluation. Instead of pre-computing all outputs, it yields one golden at a time. Inside the loop, the agent is called live with that golden's input, the @observe decorators capture the execution trace, and the configured metrics score that trace before the next golden is processed. This lets DeepEval link each golden to its own trace and its own scores. It is more than a plain Python iterator, because it manages trace collection and metric execution behind the scenes. It does not skip goldens that lack expected_output, and it is not simply a parallel batch evaluator, although async options may exist depending on configuration."
+        },
+        {
+            "id": "q3",
+            "category": "RAG Evaluation",
+            "question": "What is the critical difference between FaithfulnessMetric and AnswerRelevancyMetric?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "FaithfulnessMetric requires tracing; AnswerRelevancyMetric does not"
+                },
+                {
+                    "id": "B",
+                    "text": "Faithfulness checks if the response is grounded in retrieved documents (anti-hallucination); AnswerRelevancy checks if the response actually addresses the user's question"
+                },
+                {
+                    "id": "C",
+                    "text": "AnswerRelevancyMetric requires expected_output; FaithfulnessMetric does not"
+                },
+                {
+                    "id": "D",
+                    "text": "FaithfulnessMetric only works with OpenAI embeddings; AnswerRelevancyMetric works with any model"
+                }
+            ],
+            "correctAnswer": "B",
+            "explanation": "These two metrics measure separate dimensions of response quality. FaithfulnessMetric extracts the factual claims in the actual_output and checks whether each one is supported by the retrieval_context, which makes it the main hallucination check for RAG systems. AnswerRelevancyMetric checks whether the statements in the response actually address the user's input. A response can be fully faithful but irrelevant, for example by accurately quoting a policy document that doesn't answer the question. It can also be highly relevant but unfaithful, answering the question directly with invented facts. That is why RAG pipelines usually use both. Neither metric needs expected_output, tracing is not what separates them, and both work with any supported judge model."
+        }
+    ]
+}
